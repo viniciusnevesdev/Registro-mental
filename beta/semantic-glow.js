@@ -65,8 +65,8 @@
 
     /* Observação do registro de medicamento: uma linha, expandindo só quando necessário. */
     #medNote.rm-med-note-autogrow{
-      min-height:44px!important;
-      height:44px;
+      min-height:var(--rm-ds-size-44px, 44px)!important;
+      height:var(--rm-ds-size-44px, 44px);
       overflow-y:hidden!important;
       resize:none!important;
       box-sizing:border-box!important;

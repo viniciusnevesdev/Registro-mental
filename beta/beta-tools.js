@@ -98,10 +98,10 @@
     const style = document.createElement('style');
     style.id = 'rm-beta-tools-style';
     style.textContent = `
-      #rmBetaBadge{position:fixed;top:max(8px,env(safe-area-inset-top));right:10px;z-index:2147482500;padding:5px 9px;border-radius:999px;background:#ff9500;color:#fff;font:700 10px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif;letter-spacing:.08em;box-shadow:0 3px 12px rgba(0,0,0,.12);pointer-events:none}
-      .rm-beta-card{margin:0 0 14px;padding:14px;border:1px solid rgba(255,149,0,.28);border-radius:18px;background:rgba(255,149,0,.08);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif}
-      .rm-beta-card strong{display:block;font-size:14px;margin-bottom:4px}.rm-beta-card p{margin:0;color:#6e6e73;font-size:12px;line-height:1.4}
-      .rm-beta-actions{display:flex;gap:8px;margin-top:11px}.rm-beta-actions button{appearance:none;border:0;border-radius:11px;padding:9px 10px;font:600 12px/1.1 inherit;background:#111114;color:#fff}.rm-beta-actions button:last-child{background:#e5e5ea;color:#1c1c1e}
+      #rmBetaBadge{position:fixed;top:max(8px,env(safe-area-inset-top));right:10px;z-index:2147482500;padding:5px 9px;border-radius:var(--rm-ds-radius-pill, 999px);background:#ff9500;color:#fff;font:700 10px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif;letter-spacing:.08em;box-shadow:0 3px 12px rgba(0,0,0,.12);pointer-events:none}
+      .rm-beta-card{margin:0 0 14px;padding:var(--rm-ds-space-14px, 14px);border:1px solid rgba(255,149,0,.28);border-radius:var(--rm-ds-radius-lg, 18px);background:rgba(255,149,0,.08);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif}
+      .rm-beta-card strong{display:block;font-size:var(--rm-ds-font-size-14px, 14px);margin-bottom:var(--rm-ds-space-4px, 4px)}.rm-beta-card p{margin:0;color:#6e6e73;font-size:var(--rm-ds-font-size-12px, 12px);line-height:var(--rm-ds-line-height-1p4, 1.4)}
+      .rm-beta-actions{display:flex;gap:var(--rm-ds-space-8px, 8px);margin-top:var(--rm-ds-space-11px, 11px)}.rm-beta-actions button{appearance:none;border:0;border-radius:var(--rm-ds-radius-sm, 10px);padding:9px 10px;font:600 12px/1.1 inherit;background:#111114;color:#fff}.rm-beta-actions button:last-child{background:#e5e5ea;color:#1c1c1e}
       @media(prefers-color-scheme:dark){.rm-beta-card{background:rgba(255,159,10,.12);border-color:rgba(255,159,10,.32)}.rm-beta-card p{color:#a1a1a6}.rm-beta-actions button{background:#f2f2f4;color:#111114}.rm-beta-actions button:last-child{background:#2c2c2e;color:#f2f2f4}}
     `;
     document.head.appendChild(style);
