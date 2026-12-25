@@ -427,3 +427,9 @@ html[data-theme="dark"] .view[data-view="analysis"] #quantitativeDashboard .rm-m
 .rm-sleep-mean text{fill:var(--secondary);font-size:10px;font-weight:650}
 .rm-med-range{stroke:var(--text);stroke-width:1.8;stroke-linecap:round;opacity:.8;fill:none;pointer-events:none}
 .rm-chart-meta{font-size:11px;color:var(--secondary);margin:0 0 4px;text-align:center}
+
+.rm-dimension-compare{display:flex;justify-content:center;align-items:center;gap:6px;margin:4px 0;font-size:11px;color:var(--secondary)}
+.rm-dimension-compare select{min-width:0;max-width:60%;padding:5px 22px 5px 9px;border:0;border-radius:999px;background:var(--surface-2);color:var(--text);font-size:12px;font-weight:650}
+.rm-dimension-tone{width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:var(--rm-dim-tone)}
+.rm-compare-line{fill:none;stroke:var(--rm-compare-color);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.rm-compare-point.rm-compare-selected{stroke:var(--text);stroke-width:2}
