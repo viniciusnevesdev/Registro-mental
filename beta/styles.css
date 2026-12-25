@@ -187,8 +187,11 @@ html[data-visual-mode="ultra"] .rm-note-form .rm-expand-card{box-shadow:0 0 11px
 :root {
   --rm-appearance-capsule-inset:3px;
   --rm-appearance-capsule-radius:999px;
-  --rm-appearance-capsule-duration:220ms;
-  --rm-appearance-capsule-easing:cubic-bezier(.22,.76,.22,1);
+  --rm-appearance-capsule-duration:370ms;
+  --rm-appearance-capsule-easing:cubic-bezier(.18,1.14,.35,1);
+  --rm-appearance-capsule-stretch:1.055;
+  --rm-appearance-capsule-squeeze:.94;
+  --rm-appearance-capsule-rebound:.987;
   --rm-appearance-capsule-track:var(--surface-2);
   --rm-appearance-capsule-fill:var(--surface);
 }
@@ -224,4 +227,27 @@ html[data-visual-mode="ultra"] .rm-note-form .rm-expand-card{box-shadow:0 0 11px
 @media(prefers-reduced-motion:reduce){
   .view[data-view="settings"] :is(#themeControl,#visualModeControl).animated-segmented::before,
   .view[data-view="settings"] :is(#themeControl,#visualModeControl).animated-segmented button{transition:none!important}
+}
+
+/* A single glass capsule: translation and elastic deformation are independent. */
+.view[data-view="settings"] :is(#themeControl,#visualModeControl).animated-segmented[data-rm-segment-motion="a"]::before{
+  animation:rmAppearanceGlassA var(--rm-appearance-capsule-duration) ease-out both;
+}
+.view[data-view="settings"] :is(#themeControl,#visualModeControl).animated-segmented[data-rm-segment-motion="b"]::before{
+  animation:rmAppearanceGlassB var(--rm-appearance-capsule-duration) ease-out both;
+}
+@keyframes rmAppearanceGlassA{
+  0%,100%{scale:1 1}
+  32%{scale:var(--rm-appearance-capsule-stretch) var(--rm-appearance-capsule-squeeze)}
+  73%{scale:var(--rm-appearance-capsule-rebound) 1.015}
+}
+@keyframes rmAppearanceGlassB{
+  0%,100%{scale:1 1}
+  32%{scale:var(--rm-appearance-capsule-stretch) var(--rm-appearance-capsule-squeeze)}
+  73%{scale:var(--rm-appearance-capsule-rebound) 1.015}
+}
+@media(prefers-reduced-motion:reduce){
+  .view[data-view="settings"] :is(#themeControl,#visualModeControl).animated-segmented::before{
+    animation:none!important;scale:1 1
+  }
 }
