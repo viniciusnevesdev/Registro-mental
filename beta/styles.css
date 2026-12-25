@@ -469,3 +469,12 @@ html[data-theme="dark"] .view[data-view="analysis"] #quantitativeDashboard .rm-m
 .rm-med-outcomes summary{color:var(--text);cursor:pointer;font-weight:650}
 .rm-med-outcome-row small{display:block;color:var(--secondary);font-size:11px;line-height:1.35}
 .rm-learning-dose-context{color:var(--secondary);font-size:12px}
+
+.rm-review-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rm-review-head small{color:var(--secondary);font-size:11px}
+.rm-review-suggestion{padding:7px 0}
+.rm-review-history summary{color:var(--text);cursor:pointer;font-weight:650}
+.rm-review-history{margin-top:8px}
+.rm-review-history-row{padding:8px 0;min-width:0}
+.rm-review-history-row small{overflow-wrap:anywhere}
+.rm-record-review-edit-row{margin:8px 0}
