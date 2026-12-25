@@ -366,3 +366,11 @@ html[data-visual-mode="ultra"] .rm-mood-record-link{box-shadow:0 0 8px color-mix
 html[data-theme="dark"] .view[data-view="analysis"] #quantitativeDashboard .rm-mood-line-chart .rm-mood-end-label{fill:var(--rm-mood-end-color)!important}
 @media(prefers-color-scheme:dark){html[data-theme="system"] .view[data-view="analysis"] #quantitativeDashboard .rm-mood-line-chart .rm-mood-end-label{fill:var(--rm-mood-end-color)!important}}
 .rm-mood-detail:empty{display:none}
+
+.rm-mood-detail-content{display:flex;align-items:center;justify-content:center;gap:10px}
+.rm-mood-detail-value{font-size:28px!important;line-height:1;font-weight:750!important;letter-spacing:-.04em;color:color-mix(in srgb,var(--rm-mood-detail-score-color) 72%,var(--text))!important;font-variant-numeric:tabular-nums}
+html[data-theme="dark"] .rm-mood-detail-value{color:var(--rm-mood-detail-score-color)!important}
+@media(prefers-color-scheme:dark){html[data-theme="system"] .rm-mood-detail-value{color:var(--rm-mood-detail-score-color)!important}}
+.rm-mood-detail-copy{display:flex;flex-direction:column;gap:2px;text-align:left}
+.rm-mood-detail-kind{font-size:10px!important;color:var(--secondary)}
+.rm-mood-detail-date{font-size:12px!important;color:var(--text);font-weight:550}
