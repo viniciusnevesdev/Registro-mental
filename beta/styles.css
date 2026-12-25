@@ -263,4 +263,14 @@ html[data-theme="dark"]{
 }
 
 /* The update button shares the same specular edge tokens as the appearance controls. */
-.view[data-view="settings"] #rmForceUpdateBtn{position:relative;isolation:isolate}
+.view[data-view="settings"] #rmForceUpdateBtn{
+  position:relative;isolation:isolate;
+  background:var(--rm-appearance-capsule-fill)!important;
+  border:0!important;box-shadow:none!important
+}
+@supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)){
+  html[data-visual-mode="ultra"] .view[data-view="settings"] #rmForceUpdateBtn{
+    --rm-appearance-capsule-fill:color-mix(in srgb,var(--surface) 86%,transparent);
+    backdrop-filter:blur(6px) saturate(120%);-webkit-backdrop-filter:blur(6px) saturate(120%)
+  }
+}
