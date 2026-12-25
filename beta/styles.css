@@ -151,3 +151,24 @@ html[data-visual-mode="ultra"] .rm-note-form .rm-expand-card{box-shadow:0 0 11px
 @keyframes rmAnalysisFade{from{opacity:.94}to{opacity:1}}
 .view[data-view="analysis"].active > :is(.analysis-card,.notice-card){animation:rmAnalysisFade var(--rm-analysis-fade-duration) var(--rm-analysis-fade-easing) both!important}
 @media(prefers-reduced-motion:reduce){.view[data-view="analysis"].active > :is(.analysis-card,.notice-card){animation:none!important}}
+
+/* Settings only: hierarchy-based spacing tokens, without changing typography. */
+:root {
+  --rm-settings-group-gap:24px;
+  --rm-settings-content-gap:8px;
+  --rm-settings-card-gap:12px;
+  --rm-settings-row-padding:14px;
+  --rm-settings-label-control-gap:10px;
+  --rm-settings-text-gap:3px;
+}
+.view[data-view="settings"].active{display:grid;grid-template-columns:minmax(0,1fr);row-gap:var(--rm-settings-group-gap);align-content:start}
+.view[data-view="settings"]>.page-header,.view[data-view="settings"]>.settings-group{margin-block:0!important}
+.view[data-view="settings"]>.settings-group{display:flex;flex-direction:column;gap:var(--rm-settings-content-gap);min-width:0}
+.view[data-view="settings"]>.settings-group>:is(h2,.settings-card,.backup-warning,.group-footnote){margin-block:0!important}
+.view[data-view="settings"]>.settings-group>:is(.settings-card,.backup-warning):not(.hidden,[hidden])+.settings-card:not(.hidden,[hidden]){margin-block-start:calc(var(--rm-settings-card-gap) - var(--rm-settings-content-gap))!important}
+.view[data-view="settings"] .settings-card>:is(.settings-row,.setting-block,.setting-inline),.view[data-view="settings"] .info-card>div,.view[data-view="settings"] .backup-warning{padding-block:var(--rm-settings-row-padding)!important}
+.view[data-view="settings"] .info-card{padding-block:0!important}
+.view[data-view="settings"] .setting-label{gap:var(--rm-settings-text-gap)}
+.view[data-view="settings"] .setting-block:not(.rm-official-theme-row) .setting-label:not(.no-margin){margin-block-end:var(--rm-settings-label-control-gap)!important}
+.view[data-view="settings"] :is(.rm-official-theme-row .setting-label,.setting-label.no-margin){margin-block:0!important}
+.view[data-view="settings"] .settings-row>span:nth-child(2),.view[data-view="settings"] .settings-row.no-icon>span:first-child{gap:var(--rm-settings-text-gap)}
