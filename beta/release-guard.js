@@ -1,2 +1,2 @@
-/* Registro Mental release 1.2.0-beta.67 */
-window.REGISTRO_AVAILABLE_RELEASE='1.2.0-beta.67';
+/* Registro Mental release 1.2.0-beta.68 */
+window.REGISTRO_AVAILABLE_RELEASE='1.2.0-beta.68';
