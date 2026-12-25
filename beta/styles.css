@@ -321,3 +321,11 @@ html[data-theme="dark"] .rm-mood-line-chart .rm-mood-light{mix-blend-mode:screen
 .view[data-view="analysis"] #quantitativeDashboard .rm-mood-line-chart .rm-mood-history-start{
   font-size:9px!important;font-weight:500!important;fill:var(--secondary);opacity:.8
 }
+
+/* High mood scores may shine above the line; the rest retain their downlight clipping. */
+.view[data-view="analysis"] .rm-mood-line-chart.rm-mood-has-high-glow{overflow:visible!important}
+.rm-mood-line-chart .rm-mood-high-halos{isolation:isolate}
+html[data-theme="dark"] .rm-mood-line-chart .rm-mood-high-light{mix-blend-mode:screen}
+@media(prefers-color-scheme:dark){html[data-theme="system"] .rm-mood-line-chart .rm-mood-high-light{mix-blend-mode:screen}}
+.rm-mood-glow-setting{display:flex;justify-content:center;align-items:center;gap:8px;color:var(--secondary);font-size:11px;margin:8px 0 2px}
+.rm-mood-glow-setting select{border:0;border-radius:999px;background:var(--surface-2);color:var(--text);font-size:11px;padding:6px 10px;min-height:30px}
