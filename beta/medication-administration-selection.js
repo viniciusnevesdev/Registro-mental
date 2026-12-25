@@ -49,6 +49,18 @@
     return true;
   };
 
+  document.addEventListener('keydown', event => {
+    const input = event.target;
+    if (event.key !== 'Enter' || event.isComposing || !administrationFormIsOpen(input)) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    if (event.repeat) return;
+    const box = document.getElementById('medAutocomplete');
+    if (!input.value.trim() || !box || box.classList.contains('hidden') || box.dataset.rmQuery !== input.value.trim()) return;
+    const first = box.querySelector('button[data-med-choice]:not(:disabled)');
+    if (first) first.click();
+  }, true);
+
   document.addEventListener('click', event => {
     if (currentType !== 'medication') return;
 
