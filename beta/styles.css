@@ -389,3 +389,15 @@ html[data-theme="dark"] .view[data-view="analysis"] #quantitativeDashboard .rm-m
 
 .view[data-view="analysis"] #rmDistributionPeriod{width:100%;grid-template-columns:repeat(5,minmax(0,1fr));margin:4px 0 8px}
 .view[data-view="analysis"] #rmDistributionPeriod button{font-size:12px!important;white-space:nowrap;padding-inline:3px}
+
+/* The same interaction surface, without applying time semantics to categorical axes. */
+.view[data-view="analysis"] #quantitativeDashboard .rm-series-line-chart .chart-grid text,
+.view[data-view="analysis"] #quantitativeDashboard .rm-series-line-chart .chart-axis-label{font-size:12px!important}
+.view[data-view="analysis"] #quantitativeDashboard .rm-series-line-chart .chart-line{stroke:var(--rm-series-color)!important;stroke-width:1.4px!important}
+.rm-series-line-chart .rm-mood-focus path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.rm-series-line-chart .rm-mood-focus-back{stroke:var(--surface);stroke-width:4px}
+.rm-series-line-chart .rm-mood-focus-front{stroke:var(--text);stroke-width:1.8px}
+.rm-static-touch{position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.rm-static-touch [data-rm-static-plot]{aspect-ratio:var(--rm-static-ratio);overflow:hidden}
+.rm-static-touch svg.local-chart-svg{width:100%;height:100%;display:block;overflow:hidden!important;margin:0!important}
+.rm-static-touch .rm-static-selected{stroke:var(--text)!important;stroke-width:2.5px!important}
