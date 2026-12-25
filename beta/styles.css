@@ -280,7 +280,15 @@ html[data-theme="dark"]{
 /* Mobile-first readable mood timeline; labels and light never overlap. */
 .view[data-view="analysis"] .rm-readable-chart .rm-mood-line-chart text{font-size:11px!important}
 .view[data-view="analysis"] .rm-readable-chart .rm-mood-line-chart .chart-axis-label{font-size:12px!important}
-.view[data-view="analysis"] #quantitativeDashboard .rm-mood-line-chart .chart-line{--rm-mood-line-width:1.4px;stroke-width:var(--rm-mood-line-width)!important}
+.view[data-view="analysis"] #quantitativeDashboard .rm-mood-line-chart .chart-line{
+  --rm-mood-line-width:1px;
+  --rm-mood-line-tint:color-mix(in srgb,var(--accent-color,#7457e8) 78%,white);
+  stroke-width:var(--rm-mood-line-width)!important;stroke:var(--rm-mood-line-tint)!important
+}
+html[data-theme="dark"] .view[data-view="analysis"] #quantitativeDashboard .rm-mood-line-chart .chart-line{
+  --rm-mood-line-tint:color-mix(in srgb,var(--accent-color,#7457e8) 65%,white)
+}
+@media(prefers-color-scheme:dark){html[data-theme="system"] .view[data-view="analysis"] #quantitativeDashboard .rm-mood-line-chart .chart-line{--rm-mood-line-tint:color-mix(in srgb,var(--accent-color,#7457e8) 65%,white)}}
 .view[data-view="analysis"] .rm-mood-line-chart{overflow:hidden!important}
 
 /* Interactive graph: native page pinch remains blocked, while the plot handles its own touch gestures. */
