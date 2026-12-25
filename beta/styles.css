@@ -464,3 +464,8 @@ html[data-theme="dark"] .view[data-view="analysis"] #quantitativeDashboard .rm-m
 .rm-med-expected-form summary{color:var(--text);cursor:pointer}
 .rm-med-expected-row{padding:8px 0;border-top:1px solid var(--separator)}
 .rm-med-expected-form .rm-med-expected-note{margin-top:8px}
+
+.rm-med-outcomes{margin-top:8px;border-top:1px solid var(--separator);padding-top:8px}
+.rm-med-outcomes summary{color:var(--text);cursor:pointer;font-weight:650}
+.rm-med-outcome-row small{display:block;color:var(--secondary);font-size:11px;line-height:1.35}
+.rm-learning-dose-context{color:var(--secondary);font-size:12px}
