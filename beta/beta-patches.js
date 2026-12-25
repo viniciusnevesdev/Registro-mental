@@ -362,7 +362,7 @@
         const row = document.createElement('div');
         row.id = 'rmBetaUpdateRow';
         row.className = 'settings-row rm-beta-update-row';
-        row.innerHTML = `<span class="settings-row-icon" data-icon="clock"></span><span><strong>Atualizar aplicativo</strong><small>Busca a versão mais recente sem apagar seus dados</small></span>`;
+        row.innerHTML = `<span class="settings-row-icon" data-icon="clock"></span><span><strong>Atualizar aplicativo</strong></span>`;
         updateButton.closest('.rm-update-row')?.remove();
         row.appendChild(updateButton);
         updateButton.onclick = previousHandler;

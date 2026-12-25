@@ -300,7 +300,7 @@
         const row = document.getElementById('rmOfficialUpdateRow') || document.createElement('div');
         row.id = 'rmOfficialUpdateRow';
         row.className = 'settings-row rm-official-update-row';
-        if (!row.querySelector('strong')) row.innerHTML = `<span class="settings-row-icon rm-update-row-icon"></span><span><strong>Atualizar aplicativo</strong><small>Busca a versão mais recente sem apagar seus dados</small></span>`;
+        if (!row.querySelector('strong')) row.innerHTML = `<span class="settings-row-icon rm-update-row-icon"></span><span><strong>Atualizar aplicativo</strong></span>`;
         const rowIcon = row.querySelector('.settings-row-icon');
         if (rowIcon) { rowIcon.classList.add('rm-update-row-icon'); rowIcon.removeAttribute('data-icon'); rowIcon.innerHTML = refreshIcon; }
         if (!updateButton.parentElement?.isSameNode(row)) {
@@ -546,7 +546,7 @@
   apply();new MutationObserver(()=>applyActionIcons(document)).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener('click',()=>setTimeout(applyActionIcons,0),{passive:true});window.addEventListener('registro:release-ready',apply);
 })();
 
-(()=>{const v='1.2.0-beta.71';const set=()=>{for(const id of ['topVersion','versionLabel']){const e=document.getElementById(id);if(e)e.textContent=id==='topVersion'?'v'+v:v}};set();setTimeout(set,500);setTimeout(set,1800)})();
+(()=>{const v='1.2.0-beta.72';const set=()=>{for(const id of ['topVersion','versionLabel']){const e=document.getElementById(id);if(e)e.textContent=id==='topVersion'?'v'+v:v}};set();setTimeout(set,500);setTimeout(set,1800)})();
 
 /* Beta — detalhe de anotação alinhado à Mood Bar usada na criação. */
 (() => {
