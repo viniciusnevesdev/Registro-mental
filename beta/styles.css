@@ -245,12 +245,14 @@ html[data-theme="dark"]{
 
 /* Only the ring is masked; the single capsule carries both surfaces in motion. */
 .view[data-view="settings"] :is(#themeControl,#visualModeControl).animated-segmented::before{content:none!important}
-.view[data-view="settings"] :is(#themeControl,#visualModeControl)>.rm-appearance-capsule::before{
+.view[data-view="settings"] :is(#themeControl,#visualModeControl)>.rm-appearance-capsule::before,
+  .view[data-view="settings"] #rmForceUpdateBtn::before{
   content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
   box-shadow:inset 0 var(--rm-appearance-rim-thickness) 0 var(--rm-appearance-rim-top),inset 0 calc(-1 * var(--rm-appearance-rim-thickness)) 0 var(--rm-appearance-rim-bottom)
 }
 @supports ((mask-composite:exclude) or (-webkit-mask-composite:xor)){
-  .view[data-view="settings"] :is(#themeControl,#visualModeControl)>.rm-appearance-capsule::before{
+  .view[data-view="settings"] :is(#themeControl,#visualModeControl)>.rm-appearance-capsule::before,
+  .view[data-view="settings"] #rmForceUpdateBtn::before{
     box-shadow:none;padding:var(--rm-appearance-rim-thickness);
     background:var(--rm-appearance-rim-gradient);
     -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
@@ -259,3 +261,6 @@ html[data-theme="dark"]{
     mask-composite:exclude
   }
 }
+
+/* The update button shares the same specular edge tokens as the appearance controls. */
+.view[data-view="settings"] #rmForceUpdateBtn{position:relative;isolation:isolate}
