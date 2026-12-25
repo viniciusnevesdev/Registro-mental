@@ -276,3 +276,9 @@ html[data-theme="dark"]{
     backdrop-filter:blur(6px) saturate(120%);-webkit-backdrop-filter:blur(6px) saturate(120%)
   }
 }
+
+/* Mobile-first readable mood timeline; labels and light never overlap. */
+.view[data-view="analysis"] .rm-readable-chart .rm-mood-line-chart text{font-size:11px!important}
+.view[data-view="analysis"] .rm-readable-chart .rm-mood-line-chart .chart-axis-label{font-size:12px!important}
+.view[data-view="analysis"] .rm-readable-chart .rm-mood-line-chart .chart-line{stroke-width:2.4px!important}
+.view[data-view="analysis"] .rm-mood-line-chart{overflow:hidden!important}
