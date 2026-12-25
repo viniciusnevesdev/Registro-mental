@@ -344,7 +344,8 @@ html[data-theme="dark"] .rm-mood-line-chart .rm-mood-high-light{mix-blend-mode:s
 .rm-mood-record-actions{display:flex;justify-content:center;margin-top:5px}
 .rm-mood-record-actions:empty{display:none}
 .rm-mood-record-link,.rm-mood-day-note{border:0!important;border-radius:999px!important;background:var(--rm-record-link-gradient,var(--rm-record-link-color))!important;color:var(--rm-record-link-text)!important;font-weight:700!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.23)!important}
-.rm-mood-record-link{font-size:12px!important;padding:8px 16px!important;min-height:34px}
+.rm-mood-explorer{--rm-mood-record-control-height:34px}
+.rm-mood-record-link{font-size:12px!important;padding:8px 16px!important;min-height:var(--rm-mood-record-control-height)}
 .rm-mood-day-note{padding:5px 10px;font-size:12px;white-space:nowrap}
 .rm-mood-day-row{display:grid;grid-template-columns:1fr auto 15px;align-items:center;gap:10px;width:100%}
 html[data-visual-mode="ultra"] .rm-mood-record-link{box-shadow:0 0 8px color-mix(in srgb,var(--rm-record-link-color) 42%,transparent),inset 0 1px 0 rgba(255,255,255,.23)!important}
@@ -368,7 +369,7 @@ html[data-theme="dark"] .view[data-view="analysis"] #quantitativeDashboard .rm-m
 .rm-mood-detail:empty{display:none}
 
 .rm-mood-detail-content{display:flex;align-items:center;justify-content:center;gap:10px}
-.rm-mood-detail-value{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;border-radius:50%;font-size:20px!important;line-height:1;font-weight:750!important;letter-spacing:-.03em;background:var(--rm-mood-detail-score-color)!important;color:var(--rm-mood-detail-score-text)!important;font-variant-numeric:tabular-nums}
+.rm-mood-detail-value{display:grid;place-items:center;flex:0 0 var(--rm-mood-record-control-height,34px);width:var(--rm-mood-record-control-height,34px);height:var(--rm-mood-record-control-height,34px);border-radius:50%;font-size:15px!important;line-height:1;font-weight:750!important;letter-spacing:-.03em;background:var(--rm-mood-detail-score-color)!important;color:var(--rm-mood-detail-score-text)!important;font-variant-numeric:tabular-nums}
 .rm-mood-detail-copy{display:flex;flex-direction:column;gap:2px;text-align:left}
 .rm-mood-detail-kind{font-size:10px!important;color:var(--secondary)}
 .rm-mood-detail-date{font-size:12px!important;color:var(--text);font-weight:550}
