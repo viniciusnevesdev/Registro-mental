@@ -1,10 +1,10 @@
-/* Monitor de tempo acordado — Beta 1.2.0-beta.110
+/* Monitor de tempo acordado — Beta 1.2.0-beta.111
    Usa o fim do último sono concluído como despertar. O horário manual é
    reservado para quando o usuário acorda sem registrar um sono completo. */
 (() => {
   'use strict';
 
-  const RELEASE = '1.2.0-beta.110';
+  const RELEASE = '1.2.0-beta.111';
   window.REGISTRO_CURRENT_RELEASE = RELEASE;
   document.getElementById('topVersion')?.replaceChildren(document.createTextNode(`v${RELEASE}`));
   document.getElementById('versionLabel')?.replaceChildren(document.createTextNode(RELEASE));
