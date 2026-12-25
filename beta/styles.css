@@ -202,13 +202,13 @@ html[data-visual-mode="ultra"] .rm-note-form .rm-expand-card{box-shadow:0 0 11px
   min-height:42px!important;background:var(--rm-appearance-capsule-track)!important;
   box-shadow:none!important;border:0!important;gap:0!important;overflow:visible
 }
-.view[data-view="settings"] :is(#themeControl,#visualModeControl).animated-segmented::before{
+.view[data-view="settings"] :is(#themeControl,#visualModeControl).animated-segmented>.rm-appearance-capsule{
   top:var(--rm-appearance-capsule-inset);bottom:var(--rm-appearance-capsule-inset);left:calc(var(--rm-appearance-capsule-inset) + (100% - var(--rm-appearance-capsule-inset) - var(--rm-appearance-capsule-inset))*var(--segment-index)/var(--segment-count));
   width:calc((100% - var(--rm-appearance-capsule-inset) - var(--rm-appearance-capsule-inset))/var(--segment-count));
   border-radius:var(--rm-appearance-capsule-radius)!important;
-  background:linear-gradient(var(--rm-appearance-capsule-fill),var(--rm-appearance-capsule-fill)) padding-box,var(--rm-appearance-rim-gradient) border-box!important;
+  background:var(--rm-appearance-capsule-fill)!important;
   box-shadow:none!important;
-  border:var(--rm-appearance-rim-thickness) solid transparent;box-sizing:border-box;
+  position:absolute;z-index:0;pointer-events:none;border:0;box-sizing:border-box;
   transform:none;
   transition:left var(--rm-appearance-capsule-duration) var(--rm-appearance-capsule-easing),top var(--rm-appearance-capsule-duration) var(--rm-appearance-capsule-easing),width var(--rm-appearance-capsule-duration) var(--rm-appearance-capsule-easing),height var(--rm-appearance-capsule-duration) var(--rm-appearance-capsule-easing),background-color var(--rm-appearance-capsule-duration) var(--rm-appearance-capsule-easing)!important;
 }
@@ -222,12 +222,12 @@ html[data-visual-mode="ultra"] .rm-note-form .rm-expand-card{box-shadow:0 0 11px
   html[data-visual-mode="ultra"] .view[data-view="settings"] :is(#themeControl,#visualModeControl).animated-segmented{
     --rm-appearance-capsule-fill:color-mix(in srgb,var(--surface) 86%,transparent)
   }
-  html[data-visual-mode="ultra"] .view[data-view="settings"] :is(#themeControl,#visualModeControl).animated-segmented::before{
+  html[data-visual-mode="ultra"] .view[data-view="settings"] :is(#themeControl,#visualModeControl).animated-segmented>.rm-appearance-capsule{
     backdrop-filter:blur(6px) saturate(120%);-webkit-backdrop-filter:blur(6px) saturate(120%)
   }
 }
 @media(prefers-reduced-motion:reduce){
-  .view[data-view="settings"] :is(#themeControl,#visualModeControl).animated-segmented::before,
+  .view[data-view="settings"] :is(#themeControl,#visualModeControl).animated-segmented>.rm-appearance-capsule,
   .view[data-view="settings"] :is(#themeControl,#visualModeControl).animated-segmented button{transition:none!important}
 }
 
@@ -240,5 +240,22 @@ html[data-theme="dark"]{
   html[data-theme="system"]{
     --rm-appearance-rim-top:rgba(255,255,255,.22);
     --rm-appearance-rim-bottom:rgba(255,255,255,.16)
+  }
+}
+
+/* Only the ring is masked; the single capsule carries both surfaces in motion. */
+.view[data-view="settings"] :is(#themeControl,#visualModeControl).animated-segmented::before{content:none!important}
+.view[data-view="settings"] :is(#themeControl,#visualModeControl)>.rm-appearance-capsule::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  box-shadow:inset 0 var(--rm-appearance-rim-thickness) 0 var(--rm-appearance-rim-top),inset 0 calc(-1 * var(--rm-appearance-rim-thickness)) 0 var(--rm-appearance-rim-bottom)
+}
+@supports ((mask-composite:exclude) or (-webkit-mask-composite:xor)){
+  .view[data-view="settings"] :is(#themeControl,#visualModeControl)>.rm-appearance-capsule::before{
+    box-shadow:none;padding:var(--rm-appearance-rim-thickness);
+    background:var(--rm-appearance-rim-gradient);
+    -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+    -webkit-mask-composite:xor;
+    mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+    mask-composite:exclude
   }
 }
