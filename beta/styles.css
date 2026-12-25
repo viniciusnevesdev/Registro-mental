@@ -265,6 +265,8 @@ html[data-theme="dark"]{
 /* The update button shares the same specular edge tokens as the appearance controls. */
 .view[data-view="settings"] #rmForceUpdateBtn{
   position:relative;isolation:isolate;
+  --rm-update-button-rim-thickness:.5px;
+  --rm-appearance-rim-thickness:var(--rm-update-button-rim-thickness);
   background:var(--rm-appearance-capsule-fill)!important;
   border:0!important;box-shadow:none!important
 }
