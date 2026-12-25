@@ -19,9 +19,9 @@
       .sheet-close,
       .sheet-header .sheet-close,
       button.sheet-close {
-        width: var(--rm-ds-size-48px, 48px) !important;
-        height: var(--rm-ds-size-48px, 48px) !important;
-        min-width: var(--rm-ds-size-48px, 48px) !important;
+        width: 48px !important;
+        height: 48px !important;
+        min-width: 48px !important;
         padding: 0 !important;
         border: 0 !important;
         border-radius: 0 !important;
@@ -50,7 +50,7 @@
       }
       .registry-toolbar.rm-beta-single-action #addMedicationBtn {
         display: block !important;
-        width: var(--rm-ds-size-100pct, 100%) !important;
+        width: 100% !important;
         min-width: 0 !important;
         margin: 0 !important;
       }
@@ -62,20 +62,20 @@
 
       /* Anotações: cabeçalho mais coeso e conteúdo com alinhamento óptico. */
       .rm-v28-timeline.rm-type-note .rm-card-header-main {
-        gap: var(--rm-ds-space-5px, 5px) !important;
+        gap: 5px !important;
       }
       .rm-v28-timeline.rm-type-note .timeline-main {
-        padding-left: var(--rm-ds-space-8px, 8px) !important;
+        padding-left: 8px !important;
       }
       .rm-v28-timeline.rm-type-note .rm-card-header-main .rm-beta-header-mood {
-        width: var(--rm-ds-size-22px, 22px) !important;
-        height: var(--rm-ds-size-22px, 22px) !important;
-        min-width: var(--rm-ds-size-22px, 22px) !important;
+        width: 22px !important;
+        height: 22px !important;
+        min-width: 22px !important;
         border-radius: 7px !important;
-        margin-left: var(--rm-ds-space-4px, 4px) !important;
-        font-size: var(--rm-ds-font-size-12px, 12px) !important;
-        line-height: var(--rm-ds-line-height-1, 1) !important;
-        font-weight: var(--rm-ds-font-weight-850, 850) !important;
+        margin-left: 4px !important;
+        font-size: 12px !important;
+        line-height: 1 !important;
+        font-weight: 850 !important;
         box-shadow: 0 0 6px var(--rm-mini-glow) !important;
       }
 
@@ -84,9 +84,9 @@
         display: grid !important;
         grid-template-columns: auto minmax(0, 1fr) !important;
         align-items: center !important;
-        gap: var(--rm-ds-space-16px, 16px) !important;
-        padding-top: var(--rm-ds-space-14px, 14px) !important;
-        padding-bottom: var(--rm-ds-space-14px, 14px) !important;
+        gap: 16px !important;
+        padding-top: 14px !important;
+        padding-bottom: 14px !important;
       }
       .rm-beta-theme-row .setting-label {
         margin: 0 !important;
@@ -95,32 +95,32 @@
       .rm-beta-theme-row .setting-label small { display: none !important; }
       .rm-beta-theme-row #themeControl {
         margin: 0 !important;
-        width: var(--rm-ds-size-100pct, 100%) !important;
-        min-height: var(--rm-ds-size-42px, 42px) !important;
+        width: 100% !important;
+        min-height: 42px !important;
       }
       .rm-beta-theme-row #themeControl button {
         min-height: 38px !important;
-        padding-top: var(--rm-ds-space-7px, 7px) !important;
-        padding-bottom: var(--rm-ds-space-7px, 7px) !important;
+        padding-top: 7px !important;
+        padding-bottom: 7px !important;
       }
 
       /* Efeitos visuais: descrição individual logo abaixo de cada opção. */
       #visualModeSetting.rm-beta-visual-setting,
       .setting-block.rm-beta-visual-setting {
-        padding-top: var(--rm-ds-space-16px, 16px) !important;
-        padding-bottom: var(--rm-ds-space-16px, 16px) !important;
+        padding-top: 16px !important;
+        padding-bottom: 16px !important;
       }
       .rm-beta-visual-setting #visualModeHelp { display: none !important; }
-      .rm-beta-visual-setting #visualModeControl { margin-bottom: var(--rm-ds-space-8px, 8px) !important; }
+      .rm-beta-visual-setting #visualModeControl { margin-bottom: 8px !important; }
       .rm-beta-visual-notes {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: var(--rm-ds-space-10px, 10px);
+        gap: 10px;
         padding: 0 6px;
       }
       .rm-beta-visual-note {
         text-align: center;
-        font-size: var(--rm-ds-font-size-11px, 11px);
+        font-size: 11px;
         line-height: 1.28;
         color: var(--text-secondary, #8e8e93);
         opacity: .42;
@@ -135,7 +135,7 @@
       #doseFields.rm-beta-dose-compact {
         display: grid !important;
         grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr) !important;
-        gap: var(--rm-ds-space-10px, 10px) !important;
+        gap: 10px !important;
         align-items: end !important;
       }
       #doseFields.rm-beta-dose-compact .field-grid { display: contents !important; }
@@ -145,57 +145,57 @@
         margin: 0 !important;
       }
       #doseFields.rm-beta-dose-compact label {
-        font-size: var(--rm-ds-font-size-11px, 11px) !important;
+        font-size: 11px !important;
         line-height: 1.15 !important;
-        min-height: var(--rm-ds-size-26px, 26px);
+        min-height: 26px;
         display: flex;
         align-items: flex-end;
       }
       #doseFields.rm-beta-dose-compact input,
       #doseFields.rm-beta-dose-compact select {
-        width: var(--rm-ds-size-100pct, 100%) !important;
+        width: 100% !important;
         min-width: 0 !important;
-        padding-left: var(--rm-ds-space-11px, 11px) !important;
-        padding-right: var(--rm-ds-space-11px, 11px) !important;
+        padding-left: 11px !important;
+        padding-right: 11px !important;
       }
       #doseFields.rm-beta-dose-compact .dose-result {
         grid-column: 1 / -1 !important;
-        margin-top: var(--rm-ds-space-2px, 2px) !important;
-        min-height: var(--rm-ds-size-48px, 48px) !important;
+        margin-top: 2px !important;
+        min-height: 48px !important;
         padding: 10px 13px !important;
-        border-radius: var(--rm-ds-radius-md, 14px) !important;
+        border-radius: 15px !important;
         border: 1px solid rgba(125, 92, 255, .18) !important;
         background: rgba(125, 92, 255, .08) !important;
         box-shadow: none !important;
       }
       #doseFields.rm-beta-dose-compact .dose-result span {
         opacity: .72 !important;
-        font-size: var(--rm-ds-font-size-12px, 12px) !important;
+        font-size: 12px !important;
       }
       #doseFields.rm-beta-dose-compact .dose-result strong {
-        font-size: var(--rm-ds-font-size-16px, 16px) !important;
+        font-size: 16px !important;
         color: var(--accent, #7d5cff) !important;
       }
 
       /* Seletor de modo de dose: mais próximo da linguagem visual dos campos. */
       #doseMode.rm-beta-dose-mode {
-        min-height: var(--rm-ds-size-44px, 44px) !important;
-        padding: var(--rm-ds-space-3px, 3px) !important;
+        min-height: 44px !important;
+        padding: 3px !important;
         border: 1px solid rgba(142, 142, 147, .28) !important;
-        border-radius: var(--rm-ds-radius-md, 14px) !important;
+        border-radius: 14px !important;
         background: rgba(142, 142, 147, .08) !important;
         box-shadow: none !important;
       }
       #doseMode.rm-beta-dose-mode::before {
-        border-radius: var(--rm-ds-radius-sm, 10px) !important;
+        border-radius: 11px !important;
         background: rgba(125, 92, 255, .16) !important;
         border: 1px solid rgba(125, 92, 255, .20) !important;
         box-shadow: none !important;
       }
       #doseMode.rm-beta-dose-mode button {
-        min-height: var(--rm-ds-size-36px, 36px) !important;
+        min-height: 36px !important;
         padding: 7px 8px !important;
-        font-size: var(--rm-ds-font-size-12px, 12px) !important;
+        font-size: 12px !important;
       }
 
       /* Dados e atualização: ações importantes continuam legíveis sem competir. */
@@ -203,14 +203,14 @@
         display: grid !important;
         grid-template-columns: auto minmax(0, 1fr) auto !important;
         align-items: center !important;
-        gap: var(--rm-ds-space-11px, 11px) !important;
+        gap: 11px !important;
         padding: 12px 14px !important;
       }
       .rm-beta-update-row .rm-update-button {
-        min-height: var(--rm-ds-size-34px, 34px) !important;
+        min-height: 34px !important;
         padding: 7px 11px !important;
         border: 0 !important;
-        border-radius: var(--rm-ds-radius-pill, 999px) !important;
+        border-radius: 999px !important;
         white-space: nowrap;
       }
       #rmBetaUndoImportBtn[hidden],
@@ -218,14 +218,14 @@
       #rmBetaUndoImportBtn strong { color: var(--accent, #7d5cff); }
       .rm-beta-import-choice {
         display: grid;
-        gap: var(--rm-ds-space-6px, 6px);
-        margin-bottom: var(--rm-ds-space-13px, 13px);
+        gap: 6px;
+        margin-bottom: 13px;
       }
       .rm-beta-import-choice small {
         padding: 0 4px;
         color: var(--secondary);
-        font-size: var(--rm-ds-font-size-12px, 12px);
-        line-height: var(--rm-ds-line-height-1p35, 1.35);
+        font-size: 12px;
+        line-height: 1.35;
       }
       .rm-beta-import-choice.is-destructive button {
         color: var(--danger) !important;
@@ -235,13 +235,13 @@
 
       @media (max-width: 370px) {
         #doseFields.rm-beta-dose-compact {
-          gap: var(--rm-ds-space-7px, 7px) !important;
+          gap: 7px !important;
           grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr) !important;
         }
         #doseFields.rm-beta-dose-compact input,
         #doseFields.rm-beta-dose-compact select {
-          padding-left: var(--rm-ds-space-8px, 8px) !important;
-          padding-right: var(--rm-ds-space-8px, 8px) !important;
+          padding-left: 8px !important;
+          padding-right: 8px !important;
         }
       }
     `;
@@ -971,7 +971,7 @@
       #visualModeControl {
         display: grid !important;
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        width: var(--rm-ds-size-100pct, 100%) !important;
+        width: 100% !important;
         margin: 0 !important;
       }
       #visualModeControl button {
@@ -982,9 +982,9 @@
       #visualModeSetting .rm-beta-visual-notes {
         display: grid !important;
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        width: var(--rm-ds-size-100pct, 100%) !important;
+        width: 100% !important;
         box-sizing: border-box !important;
-        gap: var(--rm-ds-space-12px, 12px) !important;
+        gap: 12px !important;
         margin: 9px 0 0 !important;
         padding: 0 4px !important;
       }
@@ -993,7 +993,7 @@
         min-width: 0 !important;
         margin: 0 !important;
         text-align: center !important;
-        font-size: var(--rm-ds-font-size-11px, 11px) !important;
+        font-size: 11px !important;
         line-height: 1.28 !important;
         white-space: normal !important;
         overflow-wrap: normal !important;

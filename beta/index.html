@@ -11,7 +11,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Registro Beta">
   <title>Registro Beta</title>
-  <link rel="manifest" href="./manifest.webmanifest?v=1.2.0-beta.52">
+  <link rel="manifest" href="./manifest.webmanifest?v=1.2.0-beta.53">
 <script id="rmEarlyTheme">
 (()=>{try{
 const s=JSON.parse(localStorage.getItem('registro-beta-settings-v1')||'{}');
@@ -25,8 +25,7 @@ h.dataset.hideTabLabels=String(Boolean(s.hideTabLabels));
 h.style.setProperty('--base-font-weight',String(s.fontWeight||'600'));
 }catch(_){document.documentElement.dataset.theme='dark';}})();
 </script>
-  <link rel="stylesheet" href="./tokens.css">
-  <link rel="stylesheet" href="./styles.css?v=1.2.0-beta.52">
+  <link rel="stylesheet" href="./styles.css?v=1.2.0-beta.53">
   <link rel="stylesheet" href="./record-card-tokens.css?v=1">
 
 <style id="rmFirstFramePalette">
@@ -75,9 +74,9 @@ html[data-theme="dark"] {
   .rm-home-date-row{display:flex;align-items:center;flex-wrap:wrap}
   .rm-home-date-row #topVersion{align-self:center;vertical-align:initial}
   #topVersion{font-size:0!important}
-  #topVersion::after{content:"v1.2.0-beta.52";font-size:10px!important}
+  #topVersion::after{content:"v1.2.0-beta.53";font-size:10px!important}
   #versionLabel{font-size:0!important}
-  #versionLabel::after{content:"1.2.0-beta.52";font-size:14px!important}
+  #versionLabel::after{content:"1.2.0-beta.53";font-size:14px!important}
 </style>
 
   <!-- rm-environment-icon -->
@@ -117,7 +116,7 @@ html[data-theme="dark"] {
       <section class="view active" data-view="home">
         <header class="page-header home-header">
           <div>
-            <p class="eyebrow rm-home-date-row"><span id="dateLabel">Hoje</span><span class="version-inline" id="topVersion">v1.2.0-beta.52</span></p>
+            <p class="eyebrow rm-home-date-row"><span id="dateLabel">Hoje</span><span class="version-inline" id="topVersion">v1.2.0-beta.53</span></p>
             <h1>Registro</h1>
           </div>
           <button class="round-button" id="homeOptionsBtn" aria-label="Abrir ajustes">•••</button>
@@ -208,7 +207,7 @@ html[data-theme="dark"] {
           <button class="settings-row no-icon danger-row" id="clearBtn"><span><strong>Apagar todos os dados locais</strong><small>Remove registros e cadastros deste navegador</small></span><span class="chevron">›</span></button>
         </div></section>
 
-        <section class="settings-group about-group"><h2>Sobre</h2><div class="settings-card info-card"><div><span>Versão</span><strong id="versionLabel">1.2.0-beta.52</strong></div><div><span>Armazenamento</span><strong>Local no aparelho</strong></div></div></section>
+        <section class="settings-group about-group"><h2>Sobre</h2><div class="settings-card info-card"><div><span>Versão</span><strong id="versionLabel">1.2.0-beta.53</strong></div><div><span>Armazenamento</span><strong>Local no aparelho</strong></div></div></section>
       </section>
     </main>
 
@@ -227,7 +226,7 @@ html[data-theme="dark"] {
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   
 <script>
-window.REGISTRO_SHELL_RELEASE='1.2.0-beta.52';
+window.REGISTRO_SHELL_RELEASE='1.2.0-beta.53';
 setTimeout(function(){
   if(window.__RM_BOOT_STARTED)return;
   var h=document.getElementById('rmBootHeadline');
@@ -248,89 +247,6 @@ setTimeout(function(){
 },8000);
 </script>
 
-<script src="./boot.js?v=1.2.0-beta.52" defer></script>
-<script>
-(()=>{
-'use strict'
-const text=e=>(e?.textContent||'').replace(/\s+/g,' ').trim()
-const clean=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
-const visible=e=>e.getClientRects().length&&!e.closest('dialog,[role="dialog"],form,[hidden]')
-const tag=(el,k)=>{if(el&&el!==document.body&&el!==document.documentElement&&!el.hasAttribute('data-u14-'+k))el.setAttribute('data-u14-'+k,'')}
-const key=e=>clean(e.innerText||e.getAttribute('aria-label')||'').trim()
-function group(nodes){
- if(!nodes.every(Boolean))return null
- let g=nodes[0].parentElement
- while(g&&g!==document.body&&!nodes.every(e=>g.contains(e)))g=g.parentElement
- return g&&g!==document.body&&g!==document.documentElement?g:null
-}
-function paint(){
- const buttons=[...document.querySelectorAll('button,[role=tab],[role=button],nav a,[data-tab],[data-view]')].filter(visible)
- const ids=new Map(buttons.map(b=>[b,key(b).replace(/\s+/g,' ')]))
- const get=(n,where=buttons)=>where.find(e=>ids.get(e)===n||clean((e.getAttribute('aria-label')||'').trim())===n)
- const labels=['inicio','historico','analises','aprendizado','ajustes']
- const tabs=labels.map(n=>get(n,buttons.filter(e=>e.closest('nav,[role=tablist],[class*=tabbar],[class*=tab-bar]')))||get(n))
- const bar=group(tabs)
- if(bar&&bar.getBoundingClientRect().height<130){
-    tag(bar,'bar');tabs.forEach(x=>tag(x,'tab'))
-    let parent=bar
-    while(parent&&parent!==document.body){
-      if(getComputedStyle(parent).position==='fixed'&&parent.getBoundingClientRect().height<145){tag(parent,'dock');break}
-      parent=parent.parentElement
-    }
- }
- const leaves=[...document.querySelectorAll('h1,h2,h3,h4,p,span,div,strong,small,b')].filter(e=>e.childElementCount===0&&text(e).length<110&&text(e).length>0&&visible(e)&&!e.closest('button,nav,[role=tab]'))
- const find=n=>leaves.find(e=>clean(text(e))===n)
- const summary=find('resumo do dia')
- if(summary){
-   tag(summary,'sub')
-   const a=['anotacao','medicamento','sono','compra'].map(n=>get(n,buttons.filter(e=>e.getBoundingClientRect().height>52)))
-   const grid=group(a)
-   if(grid&&a.every(e=>e.parentElement===grid)){
-     tag(grid,'grid');a.forEach(e=>tag(e,'action'))
-   }
-   const over=find('hoje')
-   if(over&&over.parentElement===summary.parentElement)tag(over,'redundant')
-   for(const e of leaves)if(/^v?1\.2\.0-beta\.\d+$/.test(text(e))&&!e.closest('a,[role=button]'))tag(e,'version')
- }
- const filters=['tudo','anotacoes','medicamentos','sono','compras'].map(n=>get(n))
- const row=group(filters)
- if(row&&row.getBoundingClientRect().height<200&&filters.every(e=>e.parentElement===row)){
-   tag(row,'filters');filters.forEach(e=>tag(e,'filter'))
- }
- for(const e of leaves){
-   const label=clean(text(e))
-   if(['todos os registros','leitura dos seus registros','preferencias e dados','ensine como voce se expressa'].includes(label)&&e.parentElement?.querySelector('h1,[role=heading]'))tag(e,'redundant')
-   if(['resumo do dia','adicionar','mais recentes','analise atual','o que ele esta aprendendo','coisas que o app quer entender'].includes(label))tag(e,'sub')
-   if(['analise baseada nos registros','aprendizado local'].includes(label)){
-     const section=e.parentElement
-     if(section&&section.querySelector('p')&&!section.querySelector('button,input,a'))tag(section,'intro')
-   }
-   if(['anotacao','medicamento','sono','compra'].includes(label)&&e.closest('[class*=record],[class*=entry]'))tag(e,'kind')
-   if(['periodo analisado','ultimo relato','medicamentos desde que acordou','antes do ultimo sono','sono mais recente'].includes(label)){
-     tag(e,'metric')
-     let box=e.parentElement
-     for(let i=0;box&&i<3;i++,box=box.parentElement){
-       if(box.getBoundingClientRect().width>innerWidth*.55&&box.getBoundingClientRect().height<320&&parseFloat(getComputedStyle(box).borderTopWidth)>0&&!box.querySelector('button,input')){tag(box,'panel');break}
-     }
-   }
-   if(['trechos analisados','termos aprendidos','perguntas pendentes','processamento'].includes(label)){
-     const box=e.parentElement
-     if(box&&box.children.length>=2&&box.offsetWidth<innerWidth*.6)tag(box,'stat')
-   }
- }
- for(const e of buttons){
-   if(/^(cadastro de medicamentos|importar sono do app|alertas por ausencia|personalizacao avancada|exportar dados|importar dados)/.test(ids.get(e)))tag(e,'setting')
-   if(ids.get(e)==='buscar agora')tag(e,'update')
- }
-}
-let queued=false
-function schedule(){if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;paint()})}}
-new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true})
-addEventListener('resize',schedule)
-addEventListener('click',()=>{schedule();setTimeout(schedule,380)},true)
-schedule()
-})()
-
-</script>
+<script src="./boot.js?v=1.2.0-beta.53" defer></script>
 </body>
 </html>

@@ -15,7 +15,7 @@
     style.textContent = `
       /* Fechamento das sheets: somente o X, sem caixa/círculo. */
       .sheet-close,.sheet-header .sheet-close,button.sheet-close{
-        width:var(--rm-ds-size-48px, 48px)!important;height:var(--rm-ds-size-48px, 48px)!important;min-width:var(--rm-ds-size-48px, 48px)!important;
+        width:48px!important;height:48px!important;min-width:48px!important;
         padding:0!important;border:0!important;border-radius:0!important;
         background:transparent!important;box-shadow:none!important;color:var(--text)!important;
         display:grid!important;place-items:center!important
@@ -28,49 +28,49 @@
       .rm-v28-timeline .timeline-main{padding-left:0!important}
 
       /* Anotações: alinhamento óptico do conteúdo, sem badge de humor. */
-      .rm-v28-timeline.rm-type-note .rm-card-header-main{gap:var(--rm-ds-space-5px, 5px)!important}
-      .rm-v28-timeline.rm-type-note .timeline-main{padding-left:var(--rm-ds-space-8px, 8px)!important}
+      .rm-v28-timeline.rm-type-note .rm-card-header-main{gap:5px!important}
+      .rm-v28-timeline.rm-type-note .timeline-main{padding-left:8px!important}
 
       /* Cadastro de medicamentos: ação única ocupa toda a largura. */
       .registry-toolbar.rm-official-single-action{display:block!important}
       .registry-toolbar.rm-official-single-action #addMedicationBtn{
-        display:block!important;width:var(--rm-ds-size-100pct, 100%)!important;min-width:0!important;margin:0!important
+        display:block!important;width:100%!important;min-width:0!important;margin:0!important
       }
 
       /* Tema mais compacto, como validado na Beta. */
       .setting-block.rm-official-theme-row{
         display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;
-        align-items:center!important;gap:var(--rm-ds-space-16px, 16px)!important;padding-top:var(--rm-ds-space-14px, 14px)!important;padding-bottom:var(--rm-ds-space-14px, 14px)!important
+        align-items:center!important;gap:16px!important;padding-top:14px!important;padding-bottom:14px!important
       }
       .rm-official-theme-row .setting-label{margin:0!important;min-width:max-content!important}
       .rm-official-theme-row .setting-label small{display:none!important}
-      .rm-official-theme-row #themeControl{margin:0!important;width:var(--rm-ds-size-100pct, 100%)!important;min-height:var(--rm-ds-size-42px, 42px)!important}
-      .rm-official-theme-row #themeControl button{min-height:38px!important;padding-top:var(--rm-ds-space-7px, 7px)!important;padding-bottom:var(--rm-ds-space-7px, 7px)!important}
+      .rm-official-theme-row #themeControl{margin:0!important;width:100%!important;min-height:42px!important}
+      .rm-official-theme-row #themeControl button{min-height:38px!important;padding-top:7px!important;padding-bottom:7px!important}
 
       /* Efeitos visuais com descrição individual. */
       #visualModeSetting.rm-official-visual-setting,.setting-block.rm-official-visual-setting{
-        padding-top:var(--rm-ds-space-16px, 16px)!important;padding-bottom:var(--rm-ds-space-16px, 16px)!important
+        padding-top:16px!important;padding-bottom:16px!important
       }
       .rm-official-visual-setting #visualModeHelp{display:none!important}
-      .rm-official-visual-setting #visualModeControl{margin-bottom:var(--rm-ds-space-8px, 8px)!important}
-      .rm-official-visual-notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--rm-ds-space-10px, 10px);padding:0 6px}
-      .rm-official-visual-note{text-align:center;font-size:var(--rm-ds-font-size-11px, 11px);line-height:1.28;color:var(--secondary);opacity:.42;transition:opacity .18s ease,color .18s ease}
+      .rm-official-visual-setting #visualModeControl{margin-bottom:8px!important}
+      .rm-official-visual-notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 6px}
+      .rm-official-visual-note{text-align:center;font-size:11px;line-height:1.28;color:var(--secondary);opacity:.42;transition:opacity .18s ease,color .18s ease}
       .rm-official-visual-note.is-active{opacity:.95;color:var(--text)}
 
       /* Formulário de administração de medicamento. */
       #doseFields.rm-official-dose-compact{
         display:grid!important;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr)!important;
-        gap:var(--rm-ds-space-10px, 10px)!important;align-items:end!important
+        gap:10px!important;align-items:end!important
       }
       #doseFields.rm-official-dose-compact .field-grid{display:contents!important}
       #doseFields.rm-official-dose-compact .field-grid>.field,#doseFields.rm-official-dose-compact>.field{
         min-width:0!important;margin:0!important
       }
       #doseFields.rm-official-dose-compact label{
-        font-size:var(--rm-ds-font-size-11px, 11px)!important;line-height:1.15!important;min-height:var(--rm-ds-size-26px, 26px);display:flex;align-items:flex-end
+        font-size:11px!important;line-height:1.15!important;min-height:26px;display:flex;align-items:flex-end
       }
       #doseFields.rm-official-dose-compact input,#doseFields.rm-official-dose-compact select{
-        width:var(--rm-ds-size-100pct, 100%)!important;min-width:0!important;padding-left:var(--rm-ds-space-11px, 11px)!important;padding-right:var(--rm-ds-space-11px, 11px)!important
+        width:100%!important;min-width:0!important;padding-left:11px!important;padding-right:11px!important
       }
       /* Sensações: botão compacto, sem título auxiliar nem marcador nativo. */
       #rmMedicationEmotionField>label{display:none!important}
@@ -79,30 +79,30 @@
       }
       #rmMedicationEmotionField .emotion-advanced>summary{
         list-style:none!important;display:flex!important;align-items:center!important;
-        min-height:var(--rm-ds-size-36px, 36px)!important;height:var(--rm-ds-size-36px, 36px)!important;padding:0 14px!important;
-        gap:var(--rm-ds-space-8px, 8px)!important
+        min-height:36px!important;height:36px!important;padding:0 14px!important;
+        gap:8px!important
       }
       #rmMedicationEmotionField .emotion-advanced>summary::-webkit-details-marker{display:none!important}
       #rmMedicationEmotionField .emotion-advanced>summary::marker{content:''!important}
       #rmMedicationEmotionField .rm-accordion-heading{
-        display:flex!important;align-items:center!important;gap:var(--rm-ds-space-8px, 8px)!important;
-        line-height:var(--rm-ds-line-height-1, 1)!important
+        display:flex!important;align-items:center!important;gap:8px!important;
+        line-height:1!important
       }
       #rmMedicationEmotionField .rm-accordion-heading>svg{
-        width:var(--rm-ds-size-18px, 18px)!important;height:var(--rm-ds-size-11px, 11px)!important;flex:0 0 18px!important;
+        width:18px!important;height:11px!important;flex:0 0 18px!important;
         display:block!important
       }
       /* Dose por unidade: três controles na mesma linha. */
       #doseFields.rm-official-dose-compact{
         grid-template-columns:minmax(0,1.48fr) minmax(0,.88fr) minmax(0,.82fr)!important;
-        gap:var(--rm-ds-space-8px, 8px)!important;align-items:end!important
+        gap:8px!important;align-items:end!important
       }
       #doseFields.rm-official-dose-compact .field.rm-dose-with-unit{grid-column:1!important}
       #doseFields.rm-official-dose-compact .field.rm-dose-quantity{grid-column:2!important}
       #doseFields.rm-official-dose-compact .rm-dose-total-preview{
         grid-column:3!important;grid-row:1!important;align-self:end!important;
-        min-height:var(--rm-ds-size-44px, 44px)!important;padding:7px 9px!important;border-radius:var(--rm-ds-radius-md, 14px)!important;
-        display:grid!important;align-content:center!important;gap:var(--rm-ds-space-1px, 1px)!important
+        min-height:44px!important;padding:7px 9px!important;border-radius:15px!important;
+        display:grid!important;align-content:center!important;gap:1px!important
       }
       #doseFields.rm-official-dose-compact .rm-dose-total-preview span{
         font-size:9px!important;line-height:1.05!important
@@ -112,51 +112,51 @@
       }
       #doseFields.rm-official-dose-compact .rm-dose-quantity .rm-dose-stepper{
         display:grid!important;grid-template-columns:31px minmax(0,1fr) 31px!important;
-        height:var(--rm-ds-size-44px, 44px)!important;overflow:hidden!important;border:1px solid var(--separator)!important;
-        border-radius:var(--rm-ds-radius-md, 14px)!important;background:var(--field)!important
+        height:44px!important;overflow:hidden!important;border:1px solid var(--separator)!important;
+        border-radius:14px!important;background:var(--field)!important
       }
       #doseFields.rm-official-dose-compact .rm-dose-stepper button{
         border:0!important;background:transparent!important;color:var(--text)!important;
-        font:inherit!important;font-size:var(--rm-ds-font-size-20px, 20px)!important;line-height:var(--rm-ds-line-height-1, 1)!important;padding:0!important
+        font:inherit!important;font-size:20px!important;line-height:1!important;padding:0!important
       }
       #doseFields.rm-official-dose-compact .rm-dose-stepper input{
-        width:var(--rm-ds-size-100pct, 100%)!important;min-width:0!important;height:var(--rm-ds-size-100pct, 100%)!important;border:0!important;
+        width:100%!important;min-width:0!important;height:100%!important;border:0!important;
         border-radius:0!important;background:transparent!important;box-shadow:none!important;
         padding:0!important;text-align:center!important
       }
       #doseMode.rm-official-dose-mode{
-        min-height:var(--rm-ds-size-44px, 44px)!important;padding:var(--rm-ds-space-3px, 3px)!important;border:1px solid rgba(142,142,147,.28)!important;
-        border-radius:var(--rm-ds-radius-md, 14px)!important;background:rgba(142,142,147,.08)!important;box-shadow:none!important
+        min-height:44px!important;padding:3px!important;border:1px solid rgba(142,142,147,.28)!important;
+        border-radius:14px!important;background:rgba(142,142,147,.08)!important;box-shadow:none!important
       }
       #doseMode.rm-official-dose-mode::before{
-        border-radius:var(--rm-ds-radius-sm, 10px)!important;background:rgba(125,92,255,.16)!important;
+        border-radius:11px!important;background:rgba(125,92,255,.16)!important;
         border:1px solid rgba(125,92,255,.20)!important;box-shadow:none!important
       }
-      #doseMode.rm-official-dose-mode button{min-height:var(--rm-ds-size-36px, 36px)!important;padding:7px 8px!important;font-size:var(--rm-ds-font-size-12px, 12px)!important}
+      #doseMode.rm-official-dose-mode button{min-height:36px!important;padding:7px 8px!important;font-size:12px!important}
 
       /* Atualização isolada das ações de backup. */
       .rm-official-update-card{margin:12px 0!important}
       .rm-official-update-row{
         display:grid!important;grid-template-columns:auto minmax(0,1fr) auto!important;
-        align-items:center!important;gap:var(--rm-ds-space-11px, 11px)!important;padding:13px 14px!important
+        align-items:center!important;gap:11px!important;padding:13px 14px!important
       }
       .rm-official-update-row .rm-update-row-icon{color:#34C759!important}
-      .rm-official-update-row .rm-update-row-icon svg{width:var(--rm-ds-size-23px, 23px)!important;height:var(--rm-ds-size-19px, 19px)!important;display:block!important}
+      .rm-official-update-row .rm-update-row-icon svg{width:23px!important;height:19px!important;display:block!important}
       .rm-official-update-row .rm-update-button{
-        min-height:var(--rm-ds-size-36px, 36px)!important;padding:7px 12px!important;white-space:nowrap;
-        border-radius:var(--rm-ds-radius-pill, 999px)!important;display:inline-flex!important;align-items:center!important;
-        justify-content:center!important;gap:var(--rm-ds-space-7px, 7px)!important
+        min-height:36px!important;padding:7px 12px!important;white-space:nowrap;
+        border-radius:999px!important;display:inline-flex!important;align-items:center!important;
+        justify-content:center!important;gap:7px!important
       }
       .rm-official-update-row .rm-update-action-icon{
-        width:var(--rm-ds-size-17px, 17px)!important;height:14px!important;display:block!important;color:#34C759!important
+        width:17px!important;height:14px!important;display:block!important;color:#34C759!important
       }
       #rmOfficialUndoImportBtn .settings-row-icon{color:var(--danger,#FF453A)!important}
-      #rmOfficialUndoImportBtn .settings-row-icon svg{width:var(--rm-ds-size-21px, 21px)!important;height:var(--rm-ds-size-21px, 21px)!important;display:block!important}
+      #rmOfficialUndoImportBtn .settings-row-icon svg{width:21px!important;height:21px!important;display:block!important}
       #rmOfficialUndoImportBtn .settings-row-icon svg *{fill:currentColor!important;stroke:none!important}
 
       #doseFields.rm-official-dose-compact .field.rm-dose-with-unit{position:relative!important;display:block!important;min-width:0!important}
-      #doseFields.rm-official-dose-compact .field.rm-dose-with-unit>#unitDoseValue{width:var(--rm-ds-size-100pct, 100%)!important;min-width:0!important;padding-right:68px!important}
-      #doseFields.rm-official-dose-compact .field.rm-dose-with-unit>#doseUnit{position:absolute!important;right:5px!important;bottom:4px!important;width:var(--rm-ds-size-58px, 58px)!important;height:38px!important;min-width:0!important;border:0!important;background:transparent!important;box-shadow:none!important;padding:0 3px!important;text-align:right!important;appearance:none!important}
+      #doseFields.rm-official-dose-compact .field.rm-dose-with-unit>#unitDoseValue{width:100%!important;min-width:0!important;padding-right:68px!important}
+      #doseFields.rm-official-dose-compact .field.rm-dose-with-unit>#doseUnit{position:absolute!important;right:5px!important;bottom:4px!important;width:58px!important;height:38px!important;min-width:0!important;border:0!important;background:transparent!important;box-shadow:none!important;padding:0 3px!important;text-align:right!important;appearance:none!important}
       #doseFields.rm-official-dose-compact .rm-dose-total-preview{grid-column:3!important;grid-row:1!important}
       /* Formulário de medicamento: espaçamento, centralização e ações-pílula. */
       .rm-medication-sheet::before{content:none!important;display:none!important}
@@ -166,17 +166,17 @@
         align-items:center!important;min-height:56px!important;padding:16px 18px!important
       }
       .rm-medication-sheet .sheet-header h2,.rm-medication-sheet #sheetTitle{
-        width:var(--rm-ds-size-100pct, 100%)!important;margin:0!important;text-align:center!important
+        width:100%!important;margin:0!important;text-align:center!important
       }
       .rm-medication-sheet .sheet-header .sheet-close{
         position:absolute!important;left:18px!important;top:50%!important;transform:translateY(-50%)!important
       }
-      #form.rm-medication-form{display:grid!important;gap:var(--rm-ds-space-12px, 12px)!important}
+      #form.rm-medication-form{display:grid!important;gap:12px!important}
       #form.rm-medication-form>.field,#form.rm-medication-form>#doseFields,
       #form.rm-medication-form>#rmMedicationEmotionField,#form.rm-medication-form>.med-suggestion-card,
       #form.rm-medication-form>.form-actions{margin:0!important}
       #form.rm-medication-form .field>label,#form.rm-medication-form #doseFields label{
-        width:var(--rm-ds-size-100pct, 100%)!important;justify-content:center!important;text-align:center!important
+        width:100%!important;justify-content:center!important;text-align:center!important
       }
       #form.rm-medication-form input,#form.rm-medication-form textarea{
         text-align:left!important
@@ -187,20 +187,20 @@
         text-align:left!important
       }
       #form.rm-medication-form #doseMode button[data-dose-mode="perUnit"]{
-        white-space:nowrap!important;font-size:var(--rm-ds-font-size-11p5px, 11.5px)!important
+        white-space:nowrap!important;font-size:11.5px!important
       }
       #form.rm-medication-form #rmMedicationEmotionField .emotion-advanced>summary,
       #form.rm-medication-form #rmMedicationEmotionField .rm-accordion-heading{
         justify-content:center!important;text-align:center!important
       }
-      #form.rm-medication-form #medNote{min-height:var(--rm-ds-size-44px, 44px)!important}
-      #form.rm-medication-form .form-actions{gap:var(--rm-ds-space-12px, 12px)!important;margin-top:var(--rm-ds-space-4px, 4px)!important}
-      #form.rm-medication-form .form-actions>button{border-radius:var(--rm-ds-radius-pill, 999px)!important}
+      #form.rm-medication-form #medNote{min-height:44px!important}
+      #form.rm-medication-form .form-actions{gap:12px!important;margin-top:4px!important}
+      #form.rm-medication-form .form-actions>button{border-radius:999px!important}
       #form.rm-medication-form #recordTime{text-align:left!important}
       @media(max-width:370px){
-        #doseFields.rm-official-dose-compact{gap:var(--rm-ds-space-7px, 7px)!important}
+        #doseFields.rm-official-dose-compact{gap:7px!important}
         #doseFields.rm-official-dose-compact input,#doseFields.rm-official-dose-compact select{
-          padding-left:var(--rm-ds-space-8px, 8px)!important;padding-right:var(--rm-ds-space-8px, 8px)!important
+          padding-left:8px!important;padding-right:8px!important
         }
       }
     `;
@@ -546,7 +546,7 @@
   apply();new MutationObserver(()=>applyActionIcons(document)).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener('click',()=>setTimeout(applyActionIcons,0),{passive:true});window.addEventListener('registro:release-ready',apply);
 })();
 
-(()=>{const v='1.2.0-beta.52';const set=()=>{for(const id of ['topVersion','versionLabel']){const e=document.getElementById(id);if(e)e.textContent=id==='topVersion'?'v'+v:v}};set();setTimeout(set,500);setTimeout(set,1800)})();
+(()=>{const v='1.2.0-beta.53';const set=()=>{for(const id of ['topVersion','versionLabel']){const e=document.getElementById(id);if(e)e.textContent=id==='topVersion'?'v'+v:v}};set();setTimeout(set,500);setTimeout(set,1800)})();
 
 /* Beta — detalhe de anotação alinhado à Mood Bar usada na criação. */
 (() => {
