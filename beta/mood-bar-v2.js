@@ -5,7 +5,7 @@
   if (window.__RM_MOOD_BAR_V2_STARTED) return;
   window.__RM_MOOD_BAR_V2_STARTED = true;
 
-  const RELEASE = '1.2.0-beta.100';
+  const RELEASE = '1.2.0-beta.101';
   const COLORS = window.RM_MOOD_PALETTE.colors;
   let decorateTimer = 0, observer = null, eventMap = new Map(), eventMapAt = 0;
   const valid = value => value !== null && value !== undefined && value !== '' && Number.isFinite(Number(value));

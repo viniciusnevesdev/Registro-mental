@@ -307,7 +307,7 @@ html[data-theme="dark"] .rm-mood-line-chart .rm-mood-light{mix-blend-mode:screen
 }
 
 /* More canvas, less card chrome. Zero has a dedicated optional lane. */
-.view[data-view="analysis"] #quantitativeDashboard [data-analysis-item="chart-mood-line"]{padding-inline:4px!important;margin-inline:-10px!important}
+.view[data-view="analysis"] #quantitativeDashboard [data-analysis-item="chart-mood-line"]{padding-inline:3px!important;margin-inline:-12px!important}
 .view[data-view="analysis"] #quantitativeDashboard [data-analysis-item="chart-mood-line"] .chart-card-head{padding-inline:8px}
 .view[data-view="analysis"] #quantitativeDashboard [data-analysis-item="chart-mood-line"] .rm-mood-period{padding-inline:4px}
 
