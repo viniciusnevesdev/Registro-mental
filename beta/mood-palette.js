@@ -12,4 +12,11 @@
   const get = score => entries[Math.max(0,Math.min(10,Math.round(Number(score)||0)))];
   window.RM_MOOD_PALETTE=Object.freeze({colors,entries,get,graphZero});
   for(const [score,color] of Object.entries(colors))document.documentElement.style.setProperty('--rm-mood-color-'+score,color);
+
+  // Independent semantic palette for 0–4 emotional dimensions.
+  const dimensions=Object.freeze({anxiety:'#F07800',happiness:'#46C936',energy:'#00AEEA',irritability:'#F04455',activation:'#E83FC5',sadness:'#5266EE',concentration:'#00A7A5',sleepiness:'#895EEA'});
+  const hashHue=text=>{let h=0;for(const ch of String(text||''))h=(h*31+ch.charCodeAt(0))%360;return h};
+  const dimensionColor=dimension=>{if(!dimension)return '#7259D6';const id=typeof dimension==='string'?dimension:dimension.id||dimension.label;return dimensions[id]||'hsl('+hashHue(id)+' 76% 52%)'};
+  window.RM_DIMENSION_PALETTE=Object.freeze({colors:dimensions,get:dimensionColor});
+  for(const [id,color] of Object.entries(dimensions))document.documentElement.style.setProperty('--rm-dimension-color-'+id,color);
 })();
