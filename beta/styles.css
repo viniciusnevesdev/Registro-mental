@@ -282,3 +282,14 @@ html[data-theme="dark"]{
 .view[data-view="analysis"] .rm-readable-chart .rm-mood-line-chart .chart-axis-label{font-size:12px!important}
 .view[data-view="analysis"] .rm-readable-chart .rm-mood-line-chart .chart-line{stroke-width:2.4px!important}
 .view[data-view="analysis"] .rm-mood-line-chart{overflow:hidden!important}
+
+/* Interactive graph: native page pinch remains blocked, while the plot handles its own touch gestures. */
+.rm-mood-line-chart .rm-chart-downlight{isolation:isolate}
+html[data-theme="dark"] .rm-mood-line-chart .rm-mood-light{mix-blend-mode:screen}
+@media(prefers-color-scheme:dark){html[data-theme="system"] .rm-mood-line-chart .rm-mood-light{mix-blend-mode:screen}}
+.rm-mood-touch{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;min-height:155px}
+.rm-mood-touch:active{cursor:grabbing}
+.rm-mood-period{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px;font-weight:650;color:var(--secondary);text-align:center}
+.rm-mood-period button{border:0;background:transparent;color:var(--accent);font-size:25px;line-height:1;min-width:40px;min-height:36px;cursor:pointer}
+.rm-mood-detail{min-height:18px;margin:4px 0 0!important;text-align:center;font-size:12px!important;color:var(--secondary)}
+.rm-mood-line-chart .rm-mood-selected{stroke:var(--text)!important;stroke-width:2px!important}
