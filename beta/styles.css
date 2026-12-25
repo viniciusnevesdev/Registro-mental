@@ -335,8 +335,6 @@ html[data-theme="dark"] .rm-mood-line-chart .rm-mood-light{mix-blend-mode:screen
 .rm-mood-line-chart .rm-mood-high-halos{isolation:isolate}
 html[data-theme="dark"] .rm-mood-line-chart .rm-mood-high-light{mix-blend-mode:screen}
 @media(prefers-color-scheme:dark){html[data-theme="system"] .rm-mood-line-chart .rm-mood-high-light{mix-blend-mode:screen}}
-.rm-mood-glow-setting{display:flex;justify-content:center;align-items:center;gap:8px;color:var(--secondary);font-size:11px;margin:8px 0 2px}
-.rm-mood-glow-setting select{border:0;border-radius:999px;background:var(--surface-2);color:var(--text);font-size:11px;padding:6px 10px;min-height:30px}
 
 /* The dotted rim marks a calculated daily point, not an individually recorded mood. */
 .rm-mood-line-chart .rm-mood-average-point{stroke-dasharray:1.8 1.2}
@@ -378,3 +376,13 @@ html[data-theme="dark"] .view[data-view="analysis"] #quantitativeDashboard .rm-m
 .rm-mood-record-combined{display:inline-flex;align-items:center;justify-content:center;gap:5px;background:transparent!important;border:0!important;padding:0!important;box-shadow:none!important;cursor:pointer}
 .rm-mood-record-combined .rm-mood-record-link{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
 .rm-mood-record-combined:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:999px}
+
+/* A small, stable, vertically draggable threshold control; separate from data points. */
+.rm-mood-threshold-star{position:absolute;left:5.5%;top:var(--rm-threshold-pos);transform:translate(-50%,-50%);z-index:5;width:36px;height:36px;display:grid;place-items:center;touch-action:none;user-select:none;-webkit-user-select:none;cursor:ns-resize}
+.rm-mood-threshold-star[hidden]{display:none!important}
+.rm-mood-threshold-star svg{width:27px;height:27px;display:block;overflow:visible;pointer-events:none}
+.rm-mood-threshold-star path{fill:var(--rm-threshold-color);stroke:color-mix(in srgb,var(--rm-threshold-color) 70%,white);stroke-width:.6}
+.rm-mood-threshold-star span{position:absolute;top:50%;left:50%;transform:translate(-50%,-42%);font-size:10px;font-weight:800;line-height:1;color:var(--rm-threshold-text);pointer-events:none}
+.rm-mood-threshold-star[data-disabled="true"] path{fill:var(--surface);stroke:var(--secondary)}
+.rm-mood-threshold-star[data-disabled="true"] span{color:var(--text)}
+.rm-mood-threshold-star:focus-visible{outline:1px solid var(--accent);border-radius:50%}
