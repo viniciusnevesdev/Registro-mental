@@ -292,7 +292,10 @@ html[data-theme="dark"] .rm-mood-line-chart .rm-mood-light{mix-blend-mode:screen
 .rm-mood-period{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px;font-weight:650;color:var(--secondary);text-align:center}
 .rm-mood-period button{border:0;background:transparent;color:var(--accent);font-size:25px;line-height:1;min-width:40px;min-height:36px;cursor:pointer}
 .rm-mood-detail{min-height:18px;margin:4px 0 0!important;text-align:center;font-size:12px!important;color:var(--secondary)}
-.rm-mood-line-chart .rm-mood-selected{stroke:var(--text)!important;stroke-width:2px!important}
+.rm-mood-line-chart .rm-mood-focus{pointer-events:none}
+.rm-mood-line-chart .rm-mood-focus path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.rm-mood-line-chart .rm-mood-focus-back{stroke:var(--surface);stroke-width:4px}
+.rm-mood-line-chart .rm-mood-focus-front{stroke:var(--text);stroke-width:1.8px}
 
 /* Axis labels use one compact scale, overriding historical dashboard rules. */
 .view[data-view="analysis"] #quantitativeDashboard .rm-mood-line-chart{
