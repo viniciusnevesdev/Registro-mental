@@ -433,3 +433,5 @@ html[data-theme="dark"] .view[data-view="analysis"] #quantitativeDashboard .rm-m
 .rm-dimension-tone{width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:var(--rm-dim-tone)}
 .rm-compare-line{fill:none;stroke:var(--rm-compare-color);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .rm-compare-point.rm-compare-selected{stroke:var(--text);stroke-width:2}
+
+.rm-series-explorer[data-rm-series-key^="dimension:"] .rm-mood-touch{min-height:0}
