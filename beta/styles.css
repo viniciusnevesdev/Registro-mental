@@ -460,3 +460,7 @@ html[data-theme="dark"] .view[data-view="analysis"] #quantitativeDashboard .rm-m
 .rm-learning-editor select,.rm-learning-editor input{width:100%;min-width:0}
 .rm-learning-editor .full-button,.rm-learning-inspector>.full-button{margin-top:6px}
 #rmLearningEditorError{color:var(--danger);font-size:12px;line-height:1.3}
+
+.rm-med-expected-form summary{color:var(--text);cursor:pointer}
+.rm-med-expected-row{padding:8px 0;border-top:1px solid var(--separator)}
+.rm-med-expected-form .rm-med-expected-note{margin-top:8px}
