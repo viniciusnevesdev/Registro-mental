@@ -329,3 +329,6 @@ html[data-theme="dark"] .rm-mood-line-chart .rm-mood-high-light{mix-blend-mode:s
 @media(prefers-color-scheme:dark){html[data-theme="system"] .rm-mood-line-chart .rm-mood-high-light{mix-blend-mode:screen}}
 .rm-mood-glow-setting{display:flex;justify-content:center;align-items:center;gap:8px;color:var(--secondary);font-size:11px;margin:8px 0 2px}
 .rm-mood-glow-setting select{border:0;border-radius:999px;background:var(--surface-2);color:var(--text);font-size:11px;padding:6px 10px;min-height:30px}
+
+/* The dotted rim marks a calculated daily point, not an individually recorded mood. */
+.rm-mood-line-chart .rm-mood-average-point{stroke-dasharray:1.8 1.2}

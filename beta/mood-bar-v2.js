@@ -5,7 +5,7 @@
   if (window.__RM_MOOD_BAR_V2_STARTED) return;
   window.__RM_MOOD_BAR_V2_STARTED = true;
 
-  const RELEASE = '1.2.0-beta.93';
+  const RELEASE = '1.2.0-beta.94';
   const COLORS = {0:'#2A223A',1:'#FF4B4B',2:'#FF7A1A',3:'#FF9F0A',4:'#FFD60A',5:'#FFE119',6:'#BEEA2E',7:'#57D65A',8:'#31C46C',9:'#20D6A3',10:'#39E6D4'};
   let decorateTimer = 0, observer = null, eventMap = new Map(), eventMapAt = 0;
   const valid = value => value !== null && value !== undefined && value !== '' && Number.isFinite(Number(value));
