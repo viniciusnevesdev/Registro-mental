@@ -2,7 +2,7 @@
 (() => {
   'use strict';
 
-  const RELEASE = '1.2.0-beta.59';
+  const RELEASE = '1.2.0-beta.60';
   const STARTED = performance.now();
   const scopeToken = '/Registro-mental/beta/';
   const DIAG_KEY = 'registro-beta-last-diagnostic-v1';
