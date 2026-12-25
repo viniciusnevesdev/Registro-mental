@@ -394,8 +394,8 @@
       }
 
       const copy = {
-        optimized: 'Menos efeitos, mais fluidez',
-        ultra: 'Mais efeitos e profundidade'
+        optimized: 'Menos efeitos',
+        ultra: 'Mais efeitos'
       };
       const buttons = [...visualControl.querySelectorAll('[data-visual-mode]')];
       notes.innerHTML = buttons.map(button =>
@@ -892,8 +892,8 @@
           <button type="button" data-visual-mode="ultra">Ultra</button>
         </div>
         <div class="rm-beta-visual-notes" aria-hidden="true">
-          <span class="rm-beta-visual-note" data-note-mode="optimized">Menos efeitos, mais fluidez</span>
-          <span class="rm-beta-visual-note" data-note-mode="ultra">Mais efeitos e profundidade</span>
+          <span class="rm-beta-visual-note" data-note-mode="optimized">Menos efeitos</span>
+          <span class="rm-beta-visual-note" data-note-mode="ultra">Mais efeitos</span>
         </div>
       </div>`;
   }

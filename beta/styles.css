@@ -182,3 +182,46 @@ html[data-visual-mode="ultra"] .rm-note-form .rm-expand-card{box-shadow:0 0 11px
   align-items:center!important;text-align:center!important;margin:0!important;min-width:0!important;width:100%
 }
 .view[data-view="settings"] #themeControl{align-self:center;width:100%;margin:0!important;grid-template-columns:repeat(3,minmax(0,1fr))}
+
+/* Appearance controls: one translucent selection capsule, no duplicated background or trailing shadow. */
+:root {
+  --rm-appearance-capsule-inset:3px;
+  --rm-appearance-capsule-radius:999px;
+  --rm-appearance-capsule-duration:220ms;
+  --rm-appearance-capsule-easing:cubic-bezier(.22,.76,.22,1);
+  --rm-appearance-capsule-track:var(--surface-2);
+  --rm-appearance-capsule-fill:var(--surface);
+}
+.view[data-view="settings"] :is(#themeControl,#visualModeControl).animated-segmented{
+  border-radius:var(--rm-appearance-capsule-radius)!important;
+  padding:var(--rm-appearance-capsule-inset)!important;
+  min-height:42px!important;background:var(--rm-appearance-capsule-track)!important;
+  box-shadow:none!important;border:0!important;gap:0!important
+}
+.view[data-view="settings"] :is(#themeControl,#visualModeControl).animated-segmented::before{
+  top:var(--rm-appearance-capsule-inset);bottom:var(--rm-appearance-capsule-inset);left:var(--rm-appearance-capsule-inset);
+  width:calc((100% - var(--rm-appearance-capsule-inset) - var(--rm-appearance-capsule-inset))/var(--segment-count));
+  border-radius:var(--rm-appearance-capsule-radius)!important;
+  background:var(--rm-appearance-capsule-fill)!important;box-shadow:none!important;
+  border:1px solid var(--separator);box-sizing:border-box;
+  transform:translateX(calc(var(--segment-index)*100%));
+  transition:transform var(--rm-appearance-capsule-duration) var(--rm-appearance-capsule-easing)!important;
+}
+.view[data-view="settings"] :is(#themeControl,#visualModeControl).animated-segmented button,
+.view[data-view="settings"] :is(#themeControl,#visualModeControl).animated-segmented button.selected{
+  border:0!important;border-radius:var(--rm-appearance-capsule-radius)!important;
+  background:transparent!important;box-shadow:none!important;min-height:36px;
+  transition:color var(--rm-appearance-capsule-duration) var(--rm-appearance-capsule-easing)!important;
+}
+@supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)){
+  html[data-visual-mode="ultra"] .view[data-view="settings"] :is(#themeControl,#visualModeControl).animated-segmented{
+    --rm-appearance-capsule-fill:color-mix(in srgb,var(--surface) 86%,transparent)
+  }
+  html[data-visual-mode="ultra"] .view[data-view="settings"] :is(#themeControl,#visualModeControl).animated-segmented::before{
+    backdrop-filter:blur(6px) saturate(120%);-webkit-backdrop-filter:blur(6px) saturate(120%)
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .view[data-view="settings"] :is(#themeControl,#visualModeControl).animated-segmented::before,
+  .view[data-view="settings"] :is(#themeControl,#visualModeControl).animated-segmented button{transition:none!important}
+}
