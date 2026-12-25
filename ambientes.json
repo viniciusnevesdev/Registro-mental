@@ -7,7 +7,7 @@
   },
   "beta": {
     "path": "./beta/",
-    "release": "1.2.0-beta.119",
+    "release": "1.2.0-beta.120",
     "branch": "main",
     "database": "registro-mental-beta-v1"
   },
