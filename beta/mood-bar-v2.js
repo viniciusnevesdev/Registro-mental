@@ -5,7 +5,7 @@
   if (window.__RM_MOOD_BAR_V2_STARTED) return;
   window.__RM_MOOD_BAR_V2_STARTED = true;
 
-  const RELEASE = '1.2.0-beta.60';
+  const RELEASE = '1.2.0-beta.61';
   const COLORS = {0:'#2A223A',1:'#FF4B4B',2:'#FF7A1A',3:'#FF9F0A',4:'#FFD60A',5:'#FFE119',6:'#BEEA2E',7:'#57D65A',8:'#31C46C',9:'#20D6A3',10:'#39E6D4'};
   let decorateTimer = 0, observer = null, eventMap = new Map(), eventMapAt = 0;
   const valid = value => value !== null && value !== undefined && value !== '' && Number.isFinite(Number(value));
@@ -60,10 +60,32 @@
   function scoreForRecord(event){if(!event||!valid(event.moodScore))return null;if(valid(event.moodScoreLegacy10))return clamp(event.moodScoreLegacy10);return clamp(event.moodScore)}
   function indicatorNode(score){const color=colorFor(score),outside=score<=3,wrap=document.createElement('span');wrap.className='rm-record-mood-v2';wrap.dataset.rmMood=String(score);wrap.style.setProperty('--rm-card-mood',color);wrap.style.setProperty('--rm-card-mood-width',`${score===0?13:Math.round((12+score*9.4)*10)/10}px`);wrap.setAttribute('role','img');wrap.setAttribute('aria-label',`Humor ${score} de 10`);wrap.innerHTML=`<span class="rm-record-mood-v2-bar">${outside?'':`<span class="rm-record-mood-v2-inside" aria-hidden="true">${score}</span>`}</span>${outside?`<span class="rm-record-mood-v2-outside" aria-hidden="true">${score}</span>`:''}`;return wrap}
   async function refreshEventMap(force=false){const now=Date.now();if(!force&&eventMap.size&&now-eventMapAt<1200)return eventMap;if(typeof window.allEvents!=='function')return eventMap;try{const events=await window.allEvents();eventMap=new Map((Array.isArray(events)?events:[]).map(event=>[String(event.id),event]));eventMapAt=now}catch(_){}return eventMap}
-  async function decorateCards(root=document){const map=await refreshEventMap();root.querySelectorAll?.('.timeline-item').forEach(card=>{const id=card.querySelector('[data-menu]')?.dataset.menu||card.dataset.id||'',event=map.get(String(id)),score=scoreForRecord(event),existing=card.querySelector('.rm-record-mood-v2');if(event?.type!=='note'||score===null){existing?.remove();return}if(existing?.dataset.rmMood===String(score))return;existing?.remove();const kind=card.querySelector('.timeline-kind.kind-note,.timeline-kind');if(kind)kind.insertAdjacentElement('afterend',indicatorNode(score))})}
+  async function decorateCards(root=document){const map=await refreshEventMap();root.querySelectorAll?.('.timeline-item').forEach(card=>{const id=card.querySelector('[data-menu]')?.dataset.menu||card.dataset.id||'',event=map.get(String(id)),score=scoreForRecord(event),existing=card.querySelector('.rm-record-mood-v2');if(!event)return;if(event.type!=='note'||score===null){existing?.remove();return}if(existing?.dataset.rmMood===String(score))return;existing?.remove();const kind=card.querySelector('.timeline-kind.kind-note,.timeline-kind');if(kind)kind.insertAdjacentElement('afterend',indicatorNode(score))})}
+  // A stored score is rendered with its card, not inserted after a timer.
+  function wrapEventCard() {
+    const current = window.eventCard;
+    if (typeof current !== 'function' || current.__rmMoodCardImmediate) return;
+    const wrapped = function(event, ...rest) {
+      const html = current.call(this,event,...rest);
+      const score = scoreForRecord(event);
+      if (event?.type !== 'note' || score === null || typeof html !== 'string') return html;
+      const template = document.createElement('template');
+      template.innerHTML = html.trim();
+      const card = template.content.firstElementChild;
+      const kind = card?.querySelector('.timeline-kind.kind-note,.timeline-kind');
+      if (!card || !kind) return html;
+      const existing = card.querySelector('.rm-record-mood-v2');
+      if (existing?.dataset.rmMood === String(score)) return html;
+      existing?.remove();
+      kind.insertAdjacentElement('afterend',indicatorNode(score));
+      return card.outerHTML;
+    };
+    wrapped.__rmMoodCardImmediate = true;
+    window.eventCard = wrapped;
+  }
   function scheduleDecorate(forceMap=false){clearTimeout(decorateTimer);decorateTimer=setTimeout(async()=>{if(forceMap)await refreshEventMap(true);await decorateCards(document)},70)}
   function wrapPutEvent(){const current=window.putEvent;if(typeof current!=='function'||current.__rmMoodBarV2)return;const wrapped=async function(record){let next=record;if(record?.type==='note'&&valid(record.moodScore))next={...record,moodScore:clamp(record.moodScore),moodScaleModel:'0-10'};const result=await current.call(this,next);eventMapAt=0;scheduleDecorate(true);return result};wrapped.__rmMoodBarV2=true;wrapped.__rmMoodBarV2Base=current;window.putEvent=wrapped}
-  function installOverrides(){if(typeof window.emotionMoodSelectorHTML!=='function'||typeof window.emotionSelectMood!=='function')return false;window.emotionMoodSelectorHTML=selectorHTML;window.emotionSelectMood=selectMood;wrapPutEvent();return true}
+  function installOverrides(){if(typeof window.emotionMoodSelectorHTML!=='function'||typeof window.emotionSelectMood!=='function')return false;window.emotionMoodSelectorHTML=selectorHTML;window.emotionSelectMood=selectMood;wrapPutEvent();wrapEventCard();return true}
   function installObserver(){if(observer)return;observer=new MutationObserver(mutations=>{if(mutations.some(m=>m.addedNodes?.length))scheduleDecorate(false)});observer.observe(document.documentElement,{childList:true,subtree:true});document.addEventListener('click',event=>{if(event.target.closest('[data-mood-score],.tab-item,[data-go],[data-filter],.item-menu'))scheduleDecorate(false)},{passive:true})}
   function boot(){installStyles();paintRelease();installObserver();let attempts=0;const timer=setInterval(()=>{attempts+=1;if(installOverrides()){clearInterval(timer);scheduleDecorate(true);[250,900,2200].forEach(ms=>setTimeout(()=>{wrapPutEvent();scheduleDecorate(true)},ms));window.REGISTRO_MOOD_BAR_V2_READY=true;window.dispatchEvent(new CustomEvent('registro:mood-bar-ready',{detail:{release:RELEASE,scale:'0-10'}}))}else if(attempts>120){clearInterval(timer);console.warn('Registro Mental: barra emocional 0–10 não encontrou os controles base; app mantido sem bloqueio.')}},100)}
   try{boot()}catch(error){console.warn('Registro Mental: barra emocional 0–10 não bloqueante',error)}
