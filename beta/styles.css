@@ -310,3 +310,7 @@ html[data-theme="dark"] .rm-mood-line-chart .rm-mood-light{mix-blend-mode:screen
 
 /* Zero is deliberately outside the principal plot; its halo is not clipped by the plot. */
 .view[data-view="analysis"] .rm-mood-line-chart.rm-mood-zero-lane{overflow:visible!important}
+
+/* A finger remains on the same hit target throughout every chart redraw. */
+.rm-mood-touch{position:relative}
+.rm-mood-gesture-plane{position:absolute;inset:0;z-index:2;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
