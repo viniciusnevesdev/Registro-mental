@@ -435,3 +435,16 @@ html[data-theme="dark"] .view[data-view="analysis"] #quantitativeDashboard .rm-m
 .rm-compare-point.rm-compare-selected{stroke:var(--text);stroke-width:2}
 
 .rm-series-explorer[data-rm-series-key^="dimension:"] .rm-mood-touch{min-height:0}
+
+.rm-learning-inspector .metric-grid{margin-bottom:0}
+.rm-learning-inspector .settings-group{margin:12px 0}
+.rm-learning-inspector .rm-learning-inspector-group{margin:6px 0;padding:0;overflow:hidden}
+.rm-learning-inspector-group summary{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;cursor:pointer;color:var(--text);list-style:none}
+.rm-learning-inspector-group summary::-webkit-details-marker{display:none}
+.rm-learning-inspector-group summary span{color:var(--secondary);font-variant-numeric:tabular-nums}
+.rm-learning-inspector-group summary span::after{content:' ›';color:var(--secondary)}
+.rm-learning-inspector-group[open] summary span::after{content:' ⌄'}
+.rm-learning-inspector-list{padding:0 12px 8px}
+.rm-learning-inspector-row{padding:6px 0;border-top:1px solid var(--separator);overflow-wrap:anywhere}
+.rm-learning-inspector-row[hidden],.rm-learning-inspector-group[hidden],.rm-learning-inspector .settings-group[hidden]{display:none!important}
+.rm-learning-engine-version{text-align:center}
