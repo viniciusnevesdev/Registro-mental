@@ -8,3 +8,4 @@ O Registro Mental usa um motor local leve, não uma IA generalista. Confirmaçõ
 - Interpretar o relato antes de considerar medicamentos. Ações esperadas são cadastradas pelo usuário, não são evidência de efeito. Comparar relatos e doses efetivamente registrados, considerar tomadas sobrepostas, mostrar amostras e associações não previstas sem presumir causalidade, diagnósticos ou recomendações de tratamento.
 - Preservar ensinamentos, exclusões e correções locais reversíveis. Exportar diferenças do vocabulário e regras, nunca os textos dos registros, doses ou dados clínicos particulares.
 - Testar frases sintéticas e regressões de ensinamentos existentes antes de publicar.
+- Diferenciar estado desejado de estado vivido: “morrendo de sono” descreve sonolência intensa; “queria estar morrendo de sono para dormir” expressa desejo, não prova sonolência atual. Uma possível dificuldade para dormir deve ser confirmada em contexto, nunca inferida como diagnóstico.
