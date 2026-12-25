@@ -72,6 +72,8 @@ html[data-theme="dark"] {
 
 
 <style id="rmStableReleaseStamp">
+  .rm-home-date-row{display:flex;align-items:center;flex-wrap:wrap}
+  .rm-home-date-row #topVersion{align-self:center;vertical-align:initial}
   #topVersion{font-size:0!important}
   #topVersion::after{content:"v1.2.0-beta.52";font-size:10px!important}
   #versionLabel{font-size:0!important}
@@ -115,7 +117,7 @@ html[data-theme="dark"] {
       <section class="view active" data-view="home">
         <header class="page-header home-header">
           <div>
-            <p class="eyebrow"><span id="dateLabel">Hoje</span><span class="version-inline" id="topVersion">v1.2.0-beta.52</span></p>
+            <p class="eyebrow rm-home-date-row"><span id="dateLabel">Hoje</span><span class="version-inline" id="topVersion">v1.2.0-beta.52</span></p>
             <h1>Registro</h1>
           </div>
           <button class="round-button" id="homeOptionsBtn" aria-label="Abrir ajustes">•••</button>
