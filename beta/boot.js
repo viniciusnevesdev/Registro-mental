@@ -2,7 +2,7 @@
 (() => {
   'use strict';
 
-  const RELEASE = '1.2.0-beta.97';
+  const RELEASE = '1.2.0-beta.98';
   const STARTED = performance.now();
   const scopeToken = '/Registro-mental/beta/';
   const DIAG_KEY = 'registro-beta-last-diagnostic-v1';
@@ -544,6 +544,7 @@
       setMessage('Abrindo o Registro', 'Carregando o motor principal…');
       setProgress(32);
       log('info', 'Carregando app.js com URL única');
+      await loadScript('./mood-palette.js', 18000);
       await loadScript('./app.js', 18000);
       appScriptLoaded = true;
       setStep('engine', 'ok', 'carregado');
