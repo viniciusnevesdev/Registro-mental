@@ -293,3 +293,12 @@ html[data-theme="dark"] .rm-mood-line-chart .rm-mood-light{mix-blend-mode:screen
 .rm-mood-period button{border:0;background:transparent;color:var(--accent);font-size:25px;line-height:1;min-width:40px;min-height:36px;cursor:pointer}
 .rm-mood-detail{min-height:18px;margin:4px 0 0!important;text-align:center;font-size:12px!important;color:var(--secondary)}
 .rm-mood-line-chart .rm-mood-selected{stroke:var(--text)!important;stroke-width:2px!important}
+
+/* Axis labels use one compact scale, overriding historical dashboard rules. */
+.view[data-view="analysis"] #quantitativeDashboard .rm-mood-line-chart{
+  --rm-mood-axis-font:12px
+}
+.view[data-view="analysis"] #quantitativeDashboard .rm-mood-line-chart .chart-grid text,
+.view[data-view="analysis"] #quantitativeDashboard .rm-mood-line-chart .chart-axis-label{
+  font-size:var(--rm-mood-axis-font)!important
+}
